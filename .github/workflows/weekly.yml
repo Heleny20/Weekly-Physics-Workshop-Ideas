@@ -1,0 +1,36 @@
+name: Weekly Physics Workshop Ideas
+
+on:
+  schedule:
+    # Запуск каждое воскресенье в 07:00 UTC (это 09:00 по Израилю зимой и 10:00 летом)
+    - cron: '0 7 * * 0'
+  # Позволяет запускать скрипт вручную кнопкой во вкладке Actions для проверки
+  workflow_dispatch:
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Скачать код из репозитория
+        uses: actions/checkout@v4
+
+      - name: Настроить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Установить библиотеки
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests firecrawl-py google-genai
+
+      - name: Запустить скрипт
+        env:
+          KEENABLE_API_KEY: ${{ secrets.KEENABLE_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_RECEIVER: ${{ secrets.EMAIL_RECEIVER }}
+        run: python weekly_physics_ideas.py
