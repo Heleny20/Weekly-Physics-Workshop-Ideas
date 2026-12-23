@@ -21,6 +21,7 @@ QUERIES = [
     '"DIY physics project" kids 8-12 build calibrate 90 minutes',
     '"STEM engineering challenge" no soldering cheap materials group',
     'site:sciencebuddies.org physics engineering elementary middle build',
+    'site:kvant.ras.ru опыт физика эксперимент своими руками',
     'site:instructables.com simple physics toy mechanism kids',
 ]
 
@@ -51,7 +52,7 @@ def scrape_with_firecrawl(url: str) -> str:
         doc = app.scrape(url, formats=["markdown"])
         markdown = getattr(doc, "markdown", "") or ""
         # Ограничиваем длину, чтобы не перегружать запрос к модели
-        return markdown[:4500]
+        return markdown[:5000]
     except Exception as e:
         print(f"Ошибка Firecrawl для {url}: {e}")
         return ""
@@ -127,11 +128,11 @@ def send_email(subject: str, body: str):
 def main():
     all_urls = []
     for q in QUERIES:
-        urls = search_with_keenable(q, limit=2)
+        urls = search_with_keenable(q, limit=3)
         all_urls.extend(urls)
 
     # Убираем дубликаты ссылок
-    unique_urls = list(dict.fromkeys(all_urls))[:8]
+    unique_urls = list(dict.fromkeys(all_urls))[:12]
     print(f"Найдено уникальных ссылок: {len(unique_urls)}")
 
     collected_texts = []
