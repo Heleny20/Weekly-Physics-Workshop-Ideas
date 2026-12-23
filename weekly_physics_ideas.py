@@ -48,7 +48,7 @@ def scrape_with_firecrawl(url: str) -> str:
     """Вытаскивает чистый Markdown-текст со страницы через Firecrawl."""
     app = FirecrawlApp(api_key=FIRECRAWL_API_KEY)
     try:
-        doc = app.scrape_url(url, params={"formats": ["markdown"]})
+        doc = app.scrape(url, formats=["markdown"])
         markdown = doc.get("markdown", "")
         # Ограничиваем длину, чтобы не перегружать запрос к модели
         return markdown[:4500]
