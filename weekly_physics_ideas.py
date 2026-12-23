@@ -49,7 +49,7 @@ def scrape_with_firecrawl(url: str) -> str:
     app = FirecrawlApp(api_key=FIRECRAWL_API_KEY)
     try:
         doc = app.scrape(url, formats=["markdown"])
-        markdown = doc.get("markdown", "")
+        markdown = getattr(doc, "markdown", "") or ""
         # Ограничиваем длину, чтобы не перегружать запрос к модели
         return markdown[:4500]
     except Exception as e:
