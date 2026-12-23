@@ -56,8 +56,19 @@ def scrape_with_firecrawl(url: str) -> str:
         return ""
 
 
+import time
+
+MODELS_TO_TRY = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "gemma-4-26b-a4b-it",
+    "gemma-4-31b-it",
+]
+
 def analyze_with_gemini(raw_materials: str) -> str:
-    """Просит Gemini отобрать 3 лучших проекта под воркшоп."""
+    """Перебирает модели по списку, пока одна из них не вернёт ответ."""
     client = genai.Client(api_key=GEMINI_API_KEY)
     prompt = f"""
 Ты помогаешь физику-преподавателю готовить воркшоп для группы из 15 детей 8–12 лет.
@@ -65,10 +76,10 @@ def analyze_with_gemini(raw_materials: str) -> str:
 
 {raw_materials}
 
-Выбери 5 лучших проекта и оформи короткую, удобную подборку на русском языке.
+Выбери 5 лучших проектов и оформи короткую, удобную подборку на русском языке.
 Строгие правила отбора:
 - сборка, проверка и калибровка занимают около 1,5 часов;
-- без пайки и термоклея; без использования канцелярского ножа;
+- без пайки, канцелярского ножа и термоклея;
 - материалы простые, дешёвые и доступные на группу из 15 человек;
 - внутри есть понятный и зрелищный физический принцип.
 
@@ -79,11 +90,26 @@ def analyze_with_gemini(raw_materials: str) -> str:
 4. Как разбить 90 минут (сборка, настройка, мини-испытание или игра).
 5. На что обратить внимание преподавателю, чтобы всё точно сработало.
 """
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt,
-    )
-    return response.text
+
+    last_error = None
+    for model_name in MODELS_TO_TRY:
+        try:
+            print(f"Пробую модель: {model_name}...")
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+            )
+            if response and response.text:
+                print(f"Успешно сработала модель: {model_name}")
+                return response.text
+            print(f"Модель {model_name} вернула пустой ответ, пробую следующую.")
+        except Exception as e:
+            last_error = e
+            print(f"Ошибка с {model_name}: {e}")
+            time.sleep(2)
+
+    raise RuntimeError(f"Ни одна из моделей не ответила. Последняя ошибка: {last_error}")
+
 
 
 def send_email(subject: str, body: str):
