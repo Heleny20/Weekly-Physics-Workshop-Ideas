@@ -37,3 +37,27 @@
 ```bash
 pip install requests firecrawl-py google-genai
 python weekly_physics_ideas.py
+
+## Как добавить новые сайты (например, журнал «Квант»)
+Все поисковые запросы хранятся в файле `weekly_physics_ideas.py` в списке `QUERIES`. Чтобы скрипт начал искать на конкретном сайте, просто добавь новую строчку с оператором `site:`:
+
+```python
+QUERIES = [
+    '"DIY physics project" kids 8-12 build calibrate 90 minutes',
+    '"STEM engineering challenge" no soldering cheap materials group',
+    'site:sciencebuddies.org physics engineering elementary middle build',
+    'site:instructables.com simple physics toy mechanism kids',
+    # Новый сайт — журнал «Квант» (опыты, практикум, самоделки):
+    'site:kvant.ras.ru опыт физика эксперимент своими руками',
+]
+
+## В скрипте есть три числа, которые отвечают за охват и глубину чтения. Их легко поменять:
+- Сколько ссылок брать с каждого запроса Keenable:
+urls = search_with_keenable(q, limit=2)
+- Сколько всего страниц отдавать в Firecrawl:
+unique_urls = list(dict.fromkeys(all_urls))[:8]
+(Если добавила новые сайты в QUERIES, увеличь [:8] (например, до [:12] или [:15]). Помни, что каждая страница тратит 1 кредит Firecrawl из бесплатной тысячи в месяц.)
+- Сколько текста читать с каждой страницы:
+return markdown[:4500]
+(Если инструкции обрываются на самом интересном месте (например, не доходит до шагов сборки или списка материалов), увеличь число до 8000 или 10000.)
+
