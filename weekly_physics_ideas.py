@@ -29,7 +29,7 @@ def search_with_keenable(query: str, limit: int = 2) -> list[str]:
     """Ищет ссылки через Keenable API."""
     url = "https://api.keenable.ai/v1/search"
     headers = {"Authorization": f"Bearer {KEENABLE_API_KEY}"}
-    params = {"q": query, "limit": limit}
+        params = {"query": query, "max_results": limit}
 
     try:
         resp = requests.get(url, headers=headers, params=params, timeout=15)
