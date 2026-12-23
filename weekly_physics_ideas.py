@@ -25,18 +25,18 @@ QUERIES = [
 ]
 
 
-def search_with_keenable(query: str, limit: int = 3) -> list[str]:
+def search_with_keenable(query: str, limit: int = 2) -> list[str]:
     """Ищет ссылки через Keenable API."""
-    # Уточни актуальный endpoint в личном кабинете Keenable после регистрации
     url = "https://api.keenable.ai/v1/search"
     headers = {"Authorization": f"Bearer {KEENABLE_API_KEY}"}
-    params = {"q": query, "num": limit}
+    params = {"q": query, "limit": limit}
 
     try:
         resp = requests.get(url, headers=headers, params=params, timeout=15)
-        resp.raise_for_status()
+        if resp.status_code != 200:
+            print(f"Ошибка Keenable ({resp.status_code}): {resp.text}")
+            return []
         data = resp.json()
-        # Возвращаем список ссылок
         results = data.get("results", [])
         return [item["url"] for item in results if "url" in item]
     except Exception as e:
