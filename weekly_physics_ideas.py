@@ -19,8 +19,9 @@ EMAIL_RECEIVER = os.getenv("EMAIL_RECEIVER", "")
 # Поисковые запросы под 1,5-часовые воркшопы
 QUERIES = [
     'site:arvindguptatoys.com physics toy working model',
-    'site:exploratorium.edu/snacks optics OR sound OR balance build',
-    'site:instructables.com DIY kinetic toy OR optical illusion OR automata',
+    'site:exploratorium.edu/snacks optics OR light OR sound OR magnetism',
+    'site:instructables.com paper circuit OR LED card OR polarization OR moire',
+    'site:instructables.com DIY optical toy OR kinetic card OR automaton paper',
     'site:kvant.mccme.ru самоделки физика опыты',
     'site:elementy.ru эксперименты физика своими руками',
 ]
@@ -51,7 +52,7 @@ def scrape_with_firecrawl(url: str) -> str:
         doc = app.scrape(url, formats=["markdown"])
         markdown = getattr(doc, "markdown", "") or ""
         # Ограничиваем длину, чтобы не перегружать запрос к модели
-        return markdown[:5000]
+        return markdown[:8000]
     except Exception as e:
         print(f"Ошибка Firecrawl для {url}: {e}")
         return ""
@@ -108,6 +109,11 @@ def analyze_with_gemini(raw_materials: str) -> str:
 3. Точный список материалов на 15 детей (с разделением: что печатаем и ламинируем, что докупаем на AliExpress в пределах 30–40 шекелей на группу).
 4. План на 90 минут (сборка, настройка, финальный момент запуска или презентации).
 5. На что обратить внимание преподавателю, чтобы у всех 15 детей подарок получился аккуратным и рабочим.
+
+— ОБЯЗАТЕЛЬНЫЕ ССЫЛКИ: для каждого проекта из Части 1 указывай ПОЛНУЮ, точную ссылку (https://...), взятую строго из присланных текстов. Не пиши просто название сайта.
+— ЧЕСТНЫЙ БЮДЖЕТ (30–40 шекелей на ВСЮ группу из 15 человек): это всего 2–2,5 шекеля на ребёнка. Не предлагай проекты, где на одного ребёнка нужно много медной проволоки, дорогие подшипники, по 2–4 крупных неодимовых магнита или лазерные указки.
+— БЕЗОПАСНОСТЬ: никаких лазерных указок (опасно для глаз) и никакого вырезания из алюминиевых банок (острые края).
+
 """
 
 
@@ -150,11 +156,11 @@ def send_email(subject: str, body: str):
 def main():
     all_urls = []
     for q in QUERIES:
-        urls = search_with_keenable(q, limit=3)
+        urls = search_with_keenable(q, limit=4)
         all_urls.extend(urls)
 
     # Убираем дубликаты ссылок
-    unique_urls = list(dict.fromkeys(all_urls))[:15]
+    unique_urls = list(dict.fromkeys(all_urls))[:18]
     print(f"Найдено уникальных ссылок: {len(unique_urls)}")
 
     collected_texts = []
