@@ -1,5 +1,6 @@
 import os
 import smtplib
+import time
 from email.message import EmailMessage
 from datetime import datetime
 import requests
@@ -55,8 +56,6 @@ def scrape_with_firecrawl(url: str) -> str:
         print(f"Ошибка Firecrawl для {url}: {e}")
         return ""
 
-
-import time
 
 MODELS_TO_TRY = [
     "gemini-3.5-flash-lite",
