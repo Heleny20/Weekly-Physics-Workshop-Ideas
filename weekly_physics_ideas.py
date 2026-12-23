@@ -7,14 +7,14 @@ from firecrawl import FirecrawlApp
 from google import genai
 
 # --- Ключи и настройки (лучше задавать через переменные окружения) ---
-KEENABLE_API_KEY = os.getenv("KEENABLE_API_KEY", "ВСТАВЬ_КЛЮЧ_KEENABLE")
-FIRECRAWL_API_KEY = os.getenv("FIRECRAWL_API_KEY", "ВСТАВЬ_КЛЮЧ_FIRECRAWL")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "ВСТАВЬ_КЛЮЧ_GEMINI")
+#KEENABLE_API_KEY = os.getenv("KEENABLE_API_KEY", "ВСТАВЬ_КЛЮЧ_KEENABLE")
+#FIRECRAWL_API_KEY = os.getenv("FIRECRAWL_API_KEY", "ВСТАВЬ_КЛЮЧ_FIRECRAWL")
+#GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "ВСТАВЬ_КЛЮЧ_GEMINI")
 
 # Настройки почты (если хочешь получать письмо)
-EMAIL_SENDER = os.getenv("EMAIL_SENDER", "твой_адрес@gmail.com")
-EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD", "ПАРОЛЬ_ПРИЛОЖЕНИЯ_GMAIL")
-EMAIL_RECEIVER = os.getenv("EMAIL_RECEIVER", "твой_адрес@gmail.com")
+#EMAIL_SENDER = os.getenv("EMAIL_SENDER", "твой_адрес@gmail.com")
+#EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD", "ПАРОЛЬ_ПРИЛОЖЕНИЯ_GMAIL")
+#EMAIL_RECEIVER = os.getenv("EMAIL_RECEIVER", "твой_адрес@gmail.com")
 
 # Поисковые запросы под 1,5-часовые воркшопы
 QUERIES = [
