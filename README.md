@@ -36,9 +36,9 @@
 
 ```bash
 pip install requests firecrawl-py google-genai
-python weekly_physics_ideas.py
+python weekly_physics_ideas.py```
 
-## Как добавить новые сайты (например, журнал «Квант»)
+# Как добавить новые сайты (например, журнал «Квант»)
 Все поисковые запросы хранятся в файле `weekly_physics_ideas.py` в списке `QUERIES`. Чтобы скрипт начал искать на конкретном сайте, просто добавь новую строчку с оператором `site:`:
 
 ```python
