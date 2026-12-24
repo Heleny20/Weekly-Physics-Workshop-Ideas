@@ -56,7 +56,7 @@ def scrape_with_firecrawl(url: str) -> str:
         doc = app.scrape(url, formats=["markdown"])
         markdown = getattr(doc, "markdown", "") or ""
         # Ограничиваем длину, чтобы не перегружать запрос к модели
-        return markdown[:8000]
+        return markdown[:10000]
     except Exception as e:
         print(f"Ошибка Firecrawl для {url}: {e}")
         return ""
@@ -95,7 +95,7 @@ def analyze_with_gemini(raw_materials: str) -> str:
 — Чёрно-белая лазерная печать (плотные детали, шаблоны, трафареты с экономией тонера).
 — Ламинатор и плёнка для ламинации (из них получаются прочные, глянцевые, долговечные, водостойкие детали, окошки, прозрачные линзы-кармашки, красивые карточки).
 — Современные STEM мелочи с AliExpress в бюджете до 30–40 шекелей на всю группу из 15 человек.
-— Плотный картон, цветная/белая бумага, деревянные палочки, фетр, нитки, двусторонний скотч, клей, крышки от соды Schweppes.
+— Плотный картон, цветная/белая бумага, акриловые маркеры, деревянные палочки, фетр, нитки, двусторонний скотч, клей, крышки от соды Schweppes.
 — Dremel, дрель.
 
 ТЕХНИЧЕСКИЕ ОГРАНИЧЕНИЯ:
@@ -164,11 +164,11 @@ def send_email(subject: str, body: str):
 def main():
     all_urls = []
     for q in QUERIES:
-        urls = search_with_keenable(q, limit=4)
+        urls = search_with_keenable(q, limit=6)
         all_urls.extend(urls)
 
     # Убираем дубликаты ссылок
-    unique_urls = list(dict.fromkeys(all_urls))[:26]
+    unique_urls = list(dict.fromkeys(all_urls))[:30]
     print(f"Найдено уникальных ссылок: {len(unique_urls)}")
 
     collected_texts = []
