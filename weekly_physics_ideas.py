@@ -18,10 +18,14 @@ EMAIL_RECEIVER = os.getenv("EMAIL_RECEIVER", "")
 
 # Поисковые запросы под 1,5-часовые воркшопы
 QUERIES = [
-    'site:arvindguptatoys.com physics toy working model',
     'site:exploratorium.edu/snacks optics OR light OR sound OR magnetism',
+    'site:arvindguptatoys.com physics toy working model',
+    'site:tinkering.exploratorium.edu light OR shadow OR mechanism OR automaton',
     'site:instructables.com paper circuit OR LED card OR polarization OR moire',
     'site:instructables.com DIY optical toy OR kinetic card OR automaton paper',
+    'site:robives.com mechanism OR cam OR gear OR automata',
+    'site:grand-illusions.com optical OR balance OR illusion toy',
+    'site:optics4kids.org diffraction OR polarization OR illusion project',
     'site:kvant.mccme.ru самоделки физика опыты',
     'site:elementy.ru эксперименты физика своими руками',
 ]
@@ -161,7 +165,7 @@ def main():
         all_urls.extend(urls)
 
     # Убираем дубликаты ссылок
-    unique_urls = list(dict.fromkeys(all_urls))[:18]
+    unique_urls = list(dict.fromkeys(all_urls))[:26]
     print(f"Найдено уникальных ссылок: {len(unique_urls)}")
 
     collected_texts = []
